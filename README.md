@@ -1,16 +1,18 @@
-# ExG Studio 试用下载
+# ExG Studio 下载与入门
 
-Windows 10/11 x64。下载后运行安装程序，即可离线回放样例或通过 USB-C Hub 采集。基础包无需账号、设备序列号或系统 Python。
+适用于 Windows 10／11 x64，搭配 ExG8 RevB 和 ExG Hub。当前提供试用版本 **pilot-2026.12.10.2**。
 
-**[下载 Windows x64 试用安装包](https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Studio-Pilot-Windows-x64.exe)** · [版本与 SHA-256](https://github.com/Chunsn/ExG-Studio-Pilot/releases/tag/pilot-2026.12.10.1) · [历史版本](https://github.com/Chunsn/ExG-Studio-Pilot/releases)
+| 你手边有什么 | 从这里开始 |
+|---|---|
+| 联网电脑 | [下载 Windows 安装包](https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Studio-Pilot-Windows-x64.exe)，运行后打开桌面的「ExG Studio 试用版」。 |
+| 没有网络的实验室电脑 | 在随附安装 U 盘打开版本目录中的「开始使用.html」，运行同目录的安装包。安装结束后拔出 U 盘，再用 USB-C 数据线接 Hub。也可在另一台电脑[下载完整离线包](https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Studio-Offline-Kit-Windows-x64.zip)，解压后复制到自己的 U 盘。 |
+| 暂时没有设备 | 用 Studio 打开安装目录中的 Example，先回放 5 秒八路合成记录。[单独下载样例](https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Synthetic-Sample.zip)。 |
+| 自建 UI 或接入 Agent | 阅读 [SDK 与 MCP 指南](AGENT_CN.md)并[下载示例](https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Agent-SDK-Examples.zip)。 |
 
-| 使用场景 | 从哪里开始 | 预期结果 |
-|---|---|---|
-| 没有设备，先看数据 | 安装后在回放页打开安装目录的 Example。也可[单独下载样例](https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Synthetic-Sample.zip)。 | 5 秒合成数据，八路主频为 5～12 Hz。 |
-| 连接实板 | RevB 上电，将 Hub 用 USB-C 数据线接入电脑。打开桌面 ExG Studio 试用版，选择 Hub USB-C。 | RevB 0001 RB64 与 Hub 0001 A105 是本次验证组合。八路共参考、2 kSPS、×1，5 秒应收到 10,000 帧。 |
-| 看基础指标 | 双击安装目录 ANALYZE-SAMPLE.cmd，或向 SDK 指定自己的记录目录。 | 逐通道 CSV 和 JSON，包含 RMS、峰峰值和主频。 |
-| 接入 Agent 或自建 UI | 阅读 [Agent／SDK 说明](AGENT_CN.md) 或[下载示例代码](https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Agent-SDK-Examples.zip)。 | 无设备可调用合成样例分析，有设备可通过同一个本地服务采集。 |
+首次连接请按[中文入门](QUICKSTART_CN.md)核对硬件。当前已验证组合为 ExG8 RevB 0001 RB64＋Hub0001 A105，八路外部共参考、2 kSPS、×1。Hub 通过 USB-C 传输采集数据，安装包独立交付。安装包未签署 Windows Authenticode 证书，可在[版本页](https://github.com/Chunsn/ExG-Studio-Releases/releases/tag/pilot-2026.12.10.2)核对 SHA-256。
 
-[中文入门](QUICKSTART_CN.md) · [当前版本清单](current.json) · [下载入口二维码](start-qr.png)
+[所有历史版本](https://github.com/Chunsn/ExG-Studio-Releases/releases) · [当前版本清单](current.json) · [包装二维码](start-qr.png)
 
-本次是试用发行。安装包未做 Windows Authenticode 签名，下载核对值见版本页。更新 Studio 会保留独立的数据目录。Hub 安装盘固件的验收进度与采集基线分开管理。
+![ExG Studio 长期下载入口](start-qr.png)
+
+[发行维护说明](RELEASING.md)

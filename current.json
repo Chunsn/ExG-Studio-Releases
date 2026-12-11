@@ -1,34 +1,41 @@
 {
-  "release": "pilot-2026.12.10.1",
-  "platform": "Windows x64",
+  "release": "pilot-2026.12.10.2",
   "channel": "pilot",
-  "tested": {
-    "mode": "external common reference",
-    "rate": 2000,
-    "source": "RevB 0001 RB64",
-    "channels": 8,
-    "gain": 1,
-    "hub": "Hub 0001 A105"
-  },
+  "platform": "Windows x64",
+  "entry": "https://github.com/Chunsn/ExG-Studio-Releases",
+  "hub_delivery": "USB CDC acquisition; separate installer",
   "authenticode": "unsigned",
+  "tested": {
+    "source": "RevB 0001 RB64",
+    "hub": "Hub 0001 A105",
+    "channels": 8,
+    "rate": 2000,
+    "gain": 1
+  },
   "assets": [
-    {
-      "name": "ExG-Agent-SDK-Examples.zip",
-      "size": 5381,
-      "sha256": "6d727138f983601bf9c6ef03a7b4d73a392ae98451dba75fb1830f0ee1fa35f0",
-      "url": "https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Agent-SDK-Examples.zip"
-    },
     {
       "name": "ExG-Studio-Pilot-Windows-x64.exe",
       "size": 180469760,
-      "sha256": "663310384ce7e524257b7e524dfc0f5c178a835957e08bd9fed193be140d8b6d",
-      "url": "https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Studio-Pilot-Windows-x64.exe"
+      "sha256": "f368360f7d521f820f242aacb7237cfb7ee52edea068c7b899679fa8b8dda69c",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Studio-Pilot-Windows-x64.exe"
     },
     {
       "name": "ExG-Synthetic-Sample.zip",
       "size": 23242,
       "sha256": "bfde0ef9eb96015ae041b0474db6f1eea3fd6a44e8ec3debc0503b5b94179ee6",
-      "url": "https://github.com/Chunsn/ExG-Studio-Pilot/releases/download/pilot-2026.12.10.1/ExG-Synthetic-Sample.zip"
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Synthetic-Sample.zip"
+    },
+    {
+      "name": "ExG-Agent-SDK-Examples.zip",
+      "size": 5373,
+      "sha256": "20b2d7dc750705a64d489fc740f6329682021497ecb75575cb168b497d24271b",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Agent-SDK-Examples.zip"
+    },
+    {
+      "name": "ExG-Studio-Offline-Kit-Windows-x64.zip",
+      "size": 180508053,
+      "sha256": "367941650dc5a3f34ba1e7f72bd08437d00882bfe3992c14de3365282a0a9e82",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.10.2/ExG-Studio-Offline-Kit-Windows-x64.zip"
     }
   ]
 }
