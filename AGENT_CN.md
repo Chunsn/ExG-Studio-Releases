@@ -1,6 +1,6 @@
 # Python SDK 与 Agent 接入
 
-SDK 和 MCP 共用 Studio 的本机服务，一个任务只需一个启动请求。初次接入先读身份，确认设备为 RevB 0001 与 Hub 0001，处于空闲后再开始采集。
+SDK 和 MCP 共用 Studio 的本机服务，一个任务只需一个启动请求。初次接入先读身份，核对已登记的ExG8 与 ExG Hub，例如 ExG8 0003 与 Hub 0004（RB67／A110），或 ExG8 0001 与 Hub 0001（RB67／B109），处于空闲后再开始采集。B109／RB67 及 A108／RB66 支持七档增益和 device.telemetry 待机快照。兼容 Hub B107 配 ExG8 RB65；Hub A105 配 ExG8 RB64 继续按八路全开、BIAS 关闭运行。Hub 安装盘实验固件须先由维护人员恢复到采集版。
 
 ## Python 与命令行
 
@@ -25,3 +25,12 @@ runtime\python.exe pilot_tools.py capture --seconds 5
 > 先调用 exg_chain_capabilities 和 exg_chain_inspect，核对身份。规划八路共参考、2 kSPS、×1、5 秒，启动一次并轮询 exg_chain_status。读取 exg_chain_result，报告帧数、CRC、停采状态及保存路径。异常时保留记录，等待指令再恢复。
 
 工具顺序为 `exg_chain_plan_capture → exg_chain_capture → exg_chain_status → exg_chain_result`。主动终止调用 `exg_chain_stop` 并等待最终结果。只在设备状态明确时调用 `exg_chain_recover`。本版没有对外网开放的采集服务。
+
+
+首次通过 MCP 连接实板时，先在 Windows 双击安装目录的 **START-HUB-SERVICE.cmd**，或在 Studio 中连接 Hub USB-C，再启动 Agent。独立服务负责完成有限时长的采集。Agent 退出、换模型或重连都可以由同一服务收尾。离线样例可直接运行。
+
+## 通道与 BIAS
+
+在 B107/RB65 上通过本地服务调用 capture.plan 时，可传 channels（1～8 的非空、非重复列表）及 bias（off、static、feedback）。读取设备身份与能力后再设置，并保留规划返回的列映射。主动反馈限无人体台架，启动配置须带真实操作确认 conditions.rld_no_body_bench_confirmed。
+
+B109／RB67 的本机 RPC 支持 capture.prepare、capture.start、capture.release。准备和开始使用同一随机 32 位十六进制 owner，准备时 BIAS 关闭。状态为 ARMED 才能以同一采样率、掩码、增益、BIAS 和时长开始；准备本身不产生样本。空闲期间重复 prepare 续租，租期 15 秒。task.stop 暂停当前段，待尾包和 CRC 核验完成再开始下一段。结束时调用 capture.release 并核对 OFF。老固件和未请求准备的调用走原有单段启停流程。

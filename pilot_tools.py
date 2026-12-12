@@ -51,11 +51,20 @@ def analyze(record, output):
     return result
 
 
-async def connect():
+async def connect(*, start_service=True):
     from exg_chain.launch import ensure_service
     from exg_chain.rpc import call
-    await ensure_service(ENDPOINT)
+    if start_service:
+        await ensure_service(ENDPOINT)
+    else:
+        try:
+            await call(ENDPOINT, 'task.status')
+        except (OSError, ValueError, TimeoutError) as error:
+            raise RuntimeError('请先在 Windows 打开 START-HUB-SERVICE.cmd，或在 Studio 连接 Hub USB-C。') from error
     caps = await call(ENDPOINT, 'device.capabilities')
+    from exg_chain.capabilities import SERVICE_VERSION
+    if caps.get('service_version') != SERVICE_VERSION:
+        raise RuntimeError('请在当前任务完成后通过本版 Studio 或 START-HUB-SERVICE.cmd 启动匹配的采集服务。')
     if not caps.get('studio_measurement', {}).get('schema', '').startswith('studio-revb-'):
         raise RuntimeError('Supported RevB Hub required. Select Hub USB-C in Studio.')
     return caps
@@ -93,6 +102,7 @@ def main():
     a.add_argument('record', type=Path, nargs='?', default=HOME/'Example')
     a.add_argument('--out', type=Path)
     sub.add_parser('inspect')
+    sub.add_parser('service', help='Start the independent shared acquisition service')
     c = sub.add_parser('capture')
     c.add_argument('--seconds', type=int, choices=range(1, 1801), metavar='1..1800', default=5)
     sub.add_parser('mcp-config')
@@ -103,6 +113,8 @@ def main():
         dest = args.out or DATA/'Analysis'/uuid.uuid4().hex
         result = analyze(args.record, dest)
         print(json.dumps(dict(output=str(dest), **result), indent=2))
+    elif args.command == 'service':
+        print(json.dumps(asyncio.run(connect()), ensure_ascii=True))
     elif args.command == 'capture':
         print(json.dumps(asyncio.run(capture(args.seconds)), indent=2))
     elif args.command == 'inspect':
@@ -118,8 +130,11 @@ def main():
         if args.sample_only:
             server = MCPServer('ExG sample')
         else:
-            asyncio.run(connect())
+            caps = asyncio.run(connect(start_service=False))
             server = create_server(ENDPOINT)
+            if not caps['studio_measurement'].get('sd_readonly_recovery', False):
+                server.remove_tool('exg_chain_sd_recover')
+                server.remove_tool('exg_chain_sd_recovery_status')
 
         @server.tool()
         def exg_chain_analyze_example():
