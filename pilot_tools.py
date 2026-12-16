@@ -71,13 +71,16 @@ async def connect(*, start_service=True):
 
 
 async def capture(seconds):
+    """Short common-reference bench example; use Studio for independent P/N."""
+    if type(seconds) is not int or not 1 <= seconds <= 30:
+        raise ValueError('Use 1..30 whole seconds for this example')
     from exg_chain.rpc import call
     from revb_acceptance.pilot_long import verify_record
     await connect()
     await call(ENDPOINT, 'device.inspect')
-    settings = await call(ENDPOINT, 'capture.plan', dict(seconds=seconds, rate=2000, preset='revb_common8', gain=1))
+    settings = await call(ENDPOINT, 'capture.plan', dict(seconds=seconds, rate=500, preset='revb_common8', gain=1))
     request = uuid.uuid4().hex
-    started = await call(ENDPOINT, 'capture.start', dict(seconds=seconds, rate=2000, settings=settings, request_id=request))
+    started = await call(ENDPOINT, 'capture.start', dict(seconds=seconds, rate=500, settings=settings, request_id=request))
     job_id = started['job']['id']
     deadline = time.monotonic() + seconds + 100
     while time.monotonic() < deadline:
@@ -88,7 +91,7 @@ async def capture(seconds):
             if state['state'] == 'HOLD':
                 raise RuntimeError(str(state['job'].get('result')))
             result = await call(ENDPOINT, 'task.result')
-            checked = verify_record(result, seconds * 2000, False)
+            checked = verify_record(result, seconds * 500, False)
             return dict(frames=checked['frames'], crc32=checked['crc32'], path=checked['path'],
                         replay_verified=checked['replay_verified'], stop_confirmed=checked['quality']['stop_confirmed'])
         await asyncio.sleep(.5)
@@ -104,7 +107,7 @@ def main():
     sub.add_parser('inspect')
     sub.add_parser('service', help='Start the independent shared acquisition service')
     c = sub.add_parser('capture')
-    c.add_argument('--seconds', type=int, choices=range(1, 1801), metavar='1..1800', default=5)
+    c.add_argument('--seconds', type=int, choices=range(1, 31), metavar='1..30', default=5)
     sub.add_parser('mcp-config')
     mcp = sub.add_parser('mcp')
     mcp.add_argument('--sample-only', action='store_true', help='Expose the synthetic example without opening a device')

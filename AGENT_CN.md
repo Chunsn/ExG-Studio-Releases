@@ -1,15 +1,17 @@
 # Python SDK 与 Agent 接入
 
-SDK 和 MCP 共用 Studio 的本机服务，一个任务只需一个启动请求。初次接入先读身份，核对已登记的ExG8 与 ExG Hub，例如 ExG8 0003 与 Hub 0004（RB67／A110），或 ExG8 0001 与 Hub 0001（RB67／B109），处于空闲后再开始采集。B109／RB67 及 A108／RB66 支持七档增益和 device.telemetry 待机快照。兼容 Hub B107 配 ExG8 RB65；Hub A105 配 ExG8 RB64 继续按八路全开、BIAS 关闭运行。Hub 安装盘实验固件须先由维护人员恢复到采集版。
+SDK 和 MCP 共用 Studio 的本机服务，一个任务只需一个启动请求。初次接入先读身份，核对已登记的 ExG8 与 ExG Hub，例如 ExG8 0003 与 Hub 0004（RB68／B111 或原组合 RB67／A110），或 ExG8 0001 与 Hub 0001（RB67／B109），处于空闲后再开始采集。B109／RB67 及 A108／RB66 支持七档增益和 device.telemetry 待机快照。兼容 Hub B107 配 ExG8 RB65；Hub A105 配 ExG8 RB64 继续按八路全开、BIAS 关闭运行。Hub 安装盘实验固件须先由维护人员恢复到采集版。
 
 ## Python 与命令行
 
-无需配置系统 Python。在安装目录运行：
+仅限无人体台架。RB68 与 A110 不配套，遇到版本不符应停止。RB68 + B111 支持共参考和独立差分，限 500 / 1,000 SPS、每段最多 30 秒。差分请在 Studio 中操作，BIAS 关闭，接线见 [入门指南](QUICKSTART_CN.md)。
+
+**本次独立下载的 SDK 示例**使用 500 SPS 共参考；安装目录自带的旧 capture 示例仍用 2 kSPS，不用于此组合。解压 SDK，在安装目录运行以下命令（最后一条改为解压后的实际脚本路径，不要覆盖安装文件）：
 
 ```bat
 runtime\python.exe pilot_tools.py analyze
 runtime\python.exe pilot_tools.py inspect
-runtime\python.exe pilot_tools.py capture --seconds 5
+runtime\python.exe "D:\SDK\pilot_tools.py" capture --seconds 5
 ```
 
 `pilot_tools.py` 是可读、可修改的 Python SDK 调用示例。在自己的程序中可导入 `analyze(record, output)`、`connect()` 和异步 `capture(seconds)`。分析输出目录应为新目录。SDK 通过回环接口连接，核对八路帧序列、源端 CRC、独立回放和停采读回。遇到 HOLD 保留原记录，避免重复发送 START。
@@ -22,7 +24,7 @@ runtime\python.exe pilot_tools.py capture --seconds 5
 
 给 Agent 的试用任务：
 
-> 先调用 exg_chain_capabilities 和 exg_chain_inspect，核对身份。规划八路共参考、2 kSPS、×1、5 秒，启动一次并轮询 exg_chain_status。读取 exg_chain_result，报告帧数、CRC、停采状态及保存路径。异常时保留记录，等待指令再恢复。
+> 先调用 exg_chain_capabilities 和 exg_chain_inspect，核对身份。规划八路共参考、500 SPS、×1、BIAS 关闭、5 秒（2,500 帧），启动一次并轮询 exg_chain_status。读取 exg_chain_result，报告帧数、CRC、停采状态及保存路径。异常时保留记录，等待指令再恢复。
 
 工具顺序为 `exg_chain_plan_capture → exg_chain_capture → exg_chain_status → exg_chain_result`。主动终止调用 `exg_chain_stop` 并等待最终结果。只在设备状态明确时调用 `exg_chain_recover`。本版没有对外网开放的采集服务。
 
