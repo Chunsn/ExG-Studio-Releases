@@ -1,17 +1,20 @@
 {
-  "release": "pilot-2026.12.18.1-PN-BIAS",
+  "release": "pilot-2026.12.19.1-MAINT",
   "channel": "pilot",
   "entry": "https://github.com/Chunsn/ExG-Studio-Releases",
   "platform": "Windows x64",
   "authenticode": "unsigned",
   "hub_delivery": "USB CDC acquisition; separate installer",
   "tested": {
-    "source": "ExG8 0001 RB70",
-    "hub": "ExG Hub 0001 A112",
+    "source": "ExG8 0001 RB71",
+    "hub": "ExG Hub 0001 B113",
     "channels": 8,
     "rate": 500,
     "gain": 1,
-    "scope": "digital, no human connection"
+    "bias": "off",
+    "seconds": 5,
+    "frames": 2500,
+    "scope": "common-reference digital bench only, no human connection"
   },
   "rb68_b111": {
     "modes": [
@@ -28,46 +31,52 @@
   },
   "assets": [
     {
-      "name": "ExG-Agent-SDK-Examples.zip",
-      "size": 9597,
-      "sha256": "3479f33bd365f6140994c9daca281ffa1907117a05f4a10029ba0822440a6c6b",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/ExG-Agent-SDK-Examples.zip"
-    },
-    {
-      "name": "ExG-Studio-Offline-Kit-Windows-x64.zip",
-      "size": 180677804,
-      "sha256": "5c2b8800bfbd898e884e396d1a0a3d73eba7f693faeebabed10454d64d258cc5",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/ExG-Studio-Offline-Kit-Windows-x64.zip"
-    },
-    {
       "name": "ExG-Studio-Pilot-Windows-x64.exe",
-      "size": 180504064,
-      "sha256": "2cc394290dcc2c6df206b9fc1db295e4fa8cddf8fda7ed93cafb776f1a8ce441",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/ExG-Studio-Pilot-Windows-x64.exe"
+      "size": 115521536,
+      "sha256": "3d3e2f587b3397dccf2a6c5a4b40bb29ff89f4a84dabbe2fa2d35d14385724c5",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Studio-Pilot-Windows-x64.exe"
     },
     {
-      "name": "ExG-Synthetic-Sample.zip",
-      "size": 23242,
-      "sha256": "bfde0ef9eb96015ae041b0474db6f1eea3fd6a44e8ec3debc0503b5b94179ee6",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/ExG-Synthetic-Sample.zip"
+      "name": "pilot-update.json",
+      "size": 502,
+      "sha256": "641852f28395250e2789059e1a7beb9310f9a24683b556b70f6f57b82e8255fb",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/pilot-update.json"
     },
     {
       "name": "ExG8-Quick-Guide-CN.pdf",
-      "size": 121111,
-      "sha256": "20ece5caeebae8f7d7ed52728da90bb5f67a4991031dee9de15e23c60e5e1ed6",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/ExG8-Quick-Guide-CN.pdf"
+      "size": 162362,
+      "sha256": "8dacbd2e597d7f0780e90af4bb92e19af40d4b8702b58a3d5c0b106a3fad5e35",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG8-Quick-Guide-CN.pdf"
+    },
+    {
+      "name": "ExG-Synthetic-Sample.zip",
+      "size": 29890,
+      "sha256": "28896b1cf90fb5d5f735cb81d48519a55bca57a53bb1f3737bb70201c1b25cad",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Synthetic-Sample.zip"
+    },
+    {
+      "name": "ExG-Agent-SDK-Examples.zip",
+      "size": 15780,
+      "sha256": "6ff58163a2f46d497b71b78bee041cbc7f9e652f52055a31b0e73dd7ea1b5ed4",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Agent-SDK-Examples.zip"
+    },
+    {
+      "name": "ExG-Studio-Offline-Kit-Windows-x64.zip",
+      "size": 115753084,
+      "sha256": "b5278c52975c77133f01863ab80d07f6451259fef33b2669968d3289a276b442",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Studio-Offline-Kit-Windows-x64.zip"
     },
     {
       "name": "RELEASE.json",
-      "size": 2157,
-      "sha256": "22f03fb8e58d76506fbf9970db3dca2f65c315b7b316b1b4a531c1791c3aa297",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/RELEASE.json"
+      "size": 3481,
+      "sha256": "50e0af045dd2034c1ef7b549cd5f7828b74cde03477532e7232e6dd9f8f1f729",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/RELEASE.json"
     },
     {
       "name": "SHA256SUMS.txt",
-      "size": 563,
-      "sha256": "b445f6bc40905adfbc9f4ad36b6ac7c00d88eaf4eb5cf02c7ef22c28d19d4a0d",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.18.1-PN-BIAS/SHA256SUMS.txt"
+      "size": 641,
+      "sha256": "d41e56b59db6e9de99964f92942661097890f51251450669a1504e0c5b075cf4",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/SHA256SUMS.txt"
     }
   ],
   "rb70_a112": {
@@ -81,5 +90,27 @@
       1000
     ],
     "max_seconds": 30
+  },
+  "studio_update": {
+    "release": "pilot-2026.12.19.1-MAINT",
+    "channel": "pilot",
+    "platform": "Windows x64",
+    "build": 2026121901,
+    "notes": "统一更新与维护页面，MCP v1、LSL 与 HDF5，支持已登记的 RB71 + B113。",
+    "expires": 1805497606,
+    "sha256": "3d3e2f587b3397dccf2a6c5a4b40bb29ff89f4a84dabbe2fa2d35d14385724c5",
+    "size": 115521536,
+    "signature": "fcae64fd54f8b3247158459e1c8546ee7261d8febb65e4e3c2d51b96c29ce7dff7b306ed741c510385e7d3e22c35ad5fc4e91bb71ce9e82f7402d95be5d92e00"
+  },
+  "interfaces": {
+    "control": "MCP v1",
+    "live": "LSL (optional)",
+    "archive": "HDF5 1.0",
+    "joint": "LabRecorderCLI (separate)"
+  },
+  "firmware_maintenance": {
+    "scope": "0001 pair only",
+    "bundled": false,
+    "physical_update_verified": false
   }
 }
