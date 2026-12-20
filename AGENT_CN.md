@@ -1,6 +1,6 @@
 # Python SDK、MCP v1 与 LSL
 
-对应 `pilot-2026.12.19.1-MAINT`。所有设备操作限无人台架。使用前核对[设备兼容表](README.md)和[接线要求](QUICKSTART_CN.md)。软件维护和固件写入仅在 Studio 界面单独确认，不属于采集 MCP。
+对应 `pilot-2026.12.19.2-MAINT`。所有设备操作限无人台架。使用前核对[设备兼容表](README.md)和[接线要求](QUICKSTART_CN.md)。软件维护和固件写入仅在 Studio 界面单独确认，不属于采集 MCP。
 
 ## MCP v1
 
@@ -30,7 +30,7 @@ SDK 和 MCP 共用 Studio 的本机服务，一个任务只需一个启动请求
 
 仅限无人体台架。RB68 与 A110 不配套，遇到版本不符应停止。RB68 + B111 支持共参考和独立差分，限 500 / 1,000 SPS、每段最多 30 秒。差分请在 Studio 中操作，BIAS 关闭，接线见 [入门指南](QUICKSTART_CN.md)。
 
-**本次独立下载的 SDK 示例**使用 500 SPS 共参考；独立示例限制为 1–30 秒。解压 SDK，在安装目录运行以下命令（最后一条改为解压后的实际脚本路径，不要覆盖安装文件）：
+**本次独立下载的 SDK 示例**共参考默认使用 2 kSPS，RB68 / B111 使用 500 SPS；独立示例限制为 1–30 秒。解压 SDK，在安装目录运行以下命令（最后一条改为解压后的实际脚本路径，不要覆盖安装文件）：
 
 ```bat
 runtime\python.exe pilot_tools.py analyze
@@ -48,7 +48,7 @@ runtime\python.exe "D:\SDK\pilot_tools.py" capture --seconds 5
 
 给 Agent 的试用任务：
 
-> 先调用 exg_chain_capabilities 和 exg_chain_inspect，核对身份。规划八路共参考、500 SPS、×1、BIAS 关闭、5 秒（2,500 帧），启动一次并轮询 exg_chain_status。读取 exg_chain_result，报告帧数、CRC、停采状态及保存路径。异常时保留记录，等待指令再恢复。
+> 先调用 exg_chain_capabilities 和 exg_chain_inspect，核对身份。规划八路共参考、×1、BIAS 关闭、5 秒。默认 2 kSPS（10,000 帧），RB68 / B111 用 500 SPS（2,500 帧），启动一次并轮询 exg_chain_status。读取 exg_chain_result，报告帧数、CRC、停采状态及保存路径。异常时保留记录，等待指令再恢复。
 
 工具顺序为 `exg_chain_plan_capture → exg_chain_capture → exg_chain_status → exg_chain_result`。主动终止调用 `exg_chain_stop` 并等待最终结果。只在设备状态明确时调用 `exg_chain_recover`。本版没有对外网开放的采集服务。
 

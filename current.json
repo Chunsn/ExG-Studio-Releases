@@ -1,5 +1,5 @@
 {
-  "release": "pilot-2026.12.19.1-MAINT",
+  "release": "pilot-2026.12.19.2-MAINT",
   "channel": "pilot",
   "entry": "https://github.com/Chunsn/ExG-Studio-Releases",
   "platform": "Windows x64",
@@ -14,7 +14,8 @@
     "bias": "off",
     "seconds": 5,
     "frames": 2500,
-    "scope": "common-reference digital bench only, no human connection"
+    "build": 2026121901,
+    "scope": "prior maintenance build, digital bench only, no human connection"
   },
   "rb68_b111": {
     "modes": [
@@ -32,51 +33,51 @@
   "assets": [
     {
       "name": "ExG-Studio-Pilot-Windows-x64.exe",
-      "size": 115521536,
-      "sha256": "3d3e2f587b3397dccf2a6c5a4b40bb29ff89f4a84dabbe2fa2d35d14385724c5",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Studio-Pilot-Windows-x64.exe"
+      "size": 115524608,
+      "sha256": "6c324730607a7837ec20f722f119e6b3364f8938ccbf15e303448c0f30c4ba56",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/ExG-Studio-Pilot-Windows-x64.exe"
     },
     {
       "name": "pilot-update.json",
-      "size": 502,
-      "sha256": "641852f28395250e2789059e1a7beb9310f9a24683b556b70f6f57b82e8255fb",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/pilot-update.json"
+      "size": 521,
+      "sha256": "4575c6ab4b4359d3c3c81ddf1e23e23d586c5981b716581569c34fc390189d49",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/pilot-update.json"
     },
     {
       "name": "ExG8-Quick-Guide-CN.pdf",
-      "size": 162362,
-      "sha256": "8dacbd2e597d7f0780e90af4bb92e19af40d4b8702b58a3d5c0b106a3fad5e35",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG8-Quick-Guide-CN.pdf"
+      "size": 161196,
+      "sha256": "0d2c1ff111cd62f13ebc9a2bf291460b9a782f4f8220db1061f64913cfdc6158",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/ExG8-Quick-Guide-CN.pdf"
     },
     {
       "name": "ExG-Synthetic-Sample.zip",
       "size": 29890,
-      "sha256": "28896b1cf90fb5d5f735cb81d48519a55bca57a53bb1f3737bb70201c1b25cad",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Synthetic-Sample.zip"
+      "sha256": "ae78f5e73cd6c6c08d18c4df547defd9dfe1d9acb0f273b2c9aa104a5bb2f7e1",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/ExG-Synthetic-Sample.zip"
     },
     {
       "name": "ExG-Agent-SDK-Examples.zip",
-      "size": 15780,
-      "sha256": "6ff58163a2f46d497b71b78bee041cbc7f9e652f52055a31b0e73dd7ea1b5ed4",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Agent-SDK-Examples.zip"
+      "size": 16230,
+      "sha256": "f26338254753b6e242549a5718ae7ecae108f6bbed0b2687061afc1cd89fba17",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/ExG-Agent-SDK-Examples.zip"
     },
     {
       "name": "ExG-Studio-Offline-Kit-Windows-x64.zip",
-      "size": 115753084,
-      "sha256": "b5278c52975c77133f01863ab80d07f6451259fef33b2669968d3289a276b442",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/ExG-Studio-Offline-Kit-Windows-x64.zip"
+      "size": 115756336,
+      "sha256": "4235b66f6bec1afa8a57d23e2514d85aa87e9fd2316351b63f0764a5f0e48e28",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/ExG-Studio-Offline-Kit-Windows-x64.zip"
     },
     {
       "name": "RELEASE.json",
-      "size": 3481,
-      "sha256": "50e0af045dd2034c1ef7b549cd5f7828b74cde03477532e7232e6dd9f8f1f729",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/RELEASE.json"
+      "size": 3833,
+      "sha256": "bd93b86dae8a4f9b0cfbb73a425aac3c78ef6e3392e09c1e8c2ea888614294e6",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/RELEASE.json"
     },
     {
       "name": "SHA256SUMS.txt",
       "size": 641,
-      "sha256": "d41e56b59db6e9de99964f92942661097890f51251450669a1504e0c5b075cf4",
-      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.1-MAINT/SHA256SUMS.txt"
+      "sha256": "fa27867e7e4c6fe3190489328a4dce5a0e70bfd4ab1b98f995625ff73b68fa0d",
+      "url": "https://github.com/Chunsn/ExG-Studio-Releases/releases/download/pilot-2026.12.19.2-MAINT/SHA256SUMS.txt"
     }
   ],
   "rb70_a112": {
@@ -92,15 +93,15 @@
     "max_seconds": 30
   },
   "studio_update": {
-    "release": "pilot-2026.12.19.1-MAINT",
+    "release": "pilot-2026.12.19.2-MAINT",
     "channel": "pilot",
     "platform": "Windows x64",
-    "build": 2026121901,
-    "notes": "统一更新与维护页面，MCP v1、LSL 与 HDF5，支持已登记的 RB71 + B113。",
-    "expires": 1805497606,
-    "sha256": "3d3e2f587b3397dccf2a6c5a4b40bb29ff89f4a84dabbe2fa2d35d14385724c5",
-    "size": 115521536,
-    "signature": "fcae64fd54f8b3247158459e1c8546ee7261d8febb65e4e3c2d51b96c29ce7dff7b306ed741c510385e7d3e22c35ad5fc4e91bb71ce9e82f7402d95be5d92e00"
+    "build": 2026121902,
+    "notes": "固件维护自动匹配两套已登记板对。共参考默认 2 kSPS，RB68 + B111 保留低速限制。",
+    "expires": 1805515762,
+    "sha256": "6c324730607a7837ec20f722f119e6b3364f8938ccbf15e303448c0f30c4ba56",
+    "size": 115524608,
+    "signature": "44308002889107a44cb0b964f090809a45922a9e18483900a9228c5bb7be710b394773de2b330b346751fd51922762e273406228c31ab87636f8c208939d3504"
   },
   "interfaces": {
     "control": "MCP v1",
@@ -109,8 +110,21 @@
     "joint": "LabRecorderCLI (separate)"
   },
   "firmware_maintenance": {
-    "scope": "0001 pair only",
+    "scope": "enrolled pairs only",
+    "paths": [
+      {
+        "source": "0001 RB70 to RB71",
+        "hub": "0001 A112 to B113"
+      },
+      {
+        "source": "0003 RB67 to RB68",
+        "hub": "0004 A110 to B111"
+      }
+    ],
+    "automatic_flash": false,
     "bundled": false,
     "physical_update_verified": false
-  }
+  },
+  "default_common_sps": 2000,
+  "rb68_b111_default_sps": 500
 }
